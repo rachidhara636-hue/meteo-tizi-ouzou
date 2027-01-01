@@ -1,0 +1,20 @@
+MÉTÉO TIZI OUZOU — DÉPLOIEMENT NETLIFY
+
+CONTENU
+- index.html : application météo
+- netlify/functions/windy.mjs : fonction serveur sécurisée pour Windy Point Forecast
+- netlify.toml : configuration Netlify
+
+DÉPLOIEMENT
+1. Décompressez le ZIP.
+2. Déposez le dossier complet dans un dépôt GitHub puis connectez ce dépôt à Netlify.
+   Important : Netlify Drop pour site statique ne configure pas toujours les fonctions serveur.
+   Pour activer Windy, privilégiez le déploiement depuis Git (ou Netlify CLI).
+3. Dans Netlify : Site configuration > Environment variables.
+4. Ajoutez WINDY_API_KEY avec votre clé Windy Point Forecast API.
+5. Lancez un nouveau déploiement.
+
+La clé ne doit jamais être placée dans index.html ni partagée publiquement.
+La fonction appelle l'API officielle Windy Point Forecast v2 et normalise les données
+pour l'affichage déjà présent dans l'application. L'import Windy peut nécessiter une
+clé Point Forecast valide et un abonnement/modèle autorisé par Windy.
